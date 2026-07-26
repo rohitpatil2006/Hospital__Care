@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+<h1>Book an appointment</h1>
+<p style="color:var(--clr-muted); margin-bottom:1.2rem;">Choose a doctor and a preferred date and time.</p>
+
+<div class="panel" style="max-width:480px;">
+  <form method="POST">
+    <label>Doctor</label>
+    <select name="doctor_id" required>
+      {% for d in doctors %}
+      <option value="{{ d.id }}">{{ d.name }} — {{ d.specialization or 'General' }}</option>
+      {% endfor %}
+    </select>
+    <div class="row2">
+      <div><label>Date</label><input type="date" name="appt_date" min="{{ today }}" required></div>
+      <div><label>Time</label><input type="time" name="appt_time" required></div>
+    </div>
+    <label>Reason for visit</label>
+    <textarea name="reason" rows="3" placeholder="Briefly describe your symptoms or reason for the visit"></textarea>
+    <button type="submit" class="btn btn-primary btn-block">Request appointment</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register · MediTrack</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card" style="max-width:460px;">
+    <div class="brand">
+      <svg class="pulse" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 20 H25 L32 5 L42 35 L50 20 L58 28 L64 20 H100"/></svg>
+      MediTrack
+    </div>
+    <p class="sub">Create a patient account to book appointments and view your records.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash flash-{{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <div class="row2">
+        <div><label for="name">Full name</label><input type="text" id="name" name="name" required></div>
+        <div><label for="username">Username</label><input type="text" id="username" name="username" required></div>
+      </div>
+      <div class="row2">
+        <div><label for="password">Password</label><input type="password" id="password" name="password" required></div>
+        <div><label for="phone">Phone</label><input type="text" id="phone" name="phone"></div>
+      </div>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email">
+      <div class="row2">
+        <div><label for="age">Age</label><input type="number" id="age" name="age" min="0"></div>
+        <div><label for="gender">Gender</label>
+          <select id="gender" name="gender">
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <label for="blood_group">Blood group</label>
+      <input type="text" id="blood_group" name="blood_group" placeholder="e.g. O+">
+      <label for="address">Address</label>
+      <textarea id="address" name="address" rows="2"></textarea>
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+    </form>
+    <p class="auth-foot">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Doctors{% endblock %}
+{% block content %}
+<h1>Doctors</h1>
+<p style="color:var(--clr-muted); margin-bottom:1.2rem;">Manage doctor accounts and specializations.</p>
+
+<div class="two-col">
+  <div class="panel">
+    <div class="panel-head"><h3>All doctors ({{ doctors|length }})</h3></div>
+    {% if doctors %}
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Specialization</th><th>Fee</th><th></th></tr></thead>
+      <tbody>
+        {% for d in doctors %}
+        <tr>
+          <td class="id-cell">#{{ "%03d"|format(d.id) }}</td>
+          <td>{{ d.name }}<br><span style="color:var(--clr-muted); font-size:.78rem;">{{ d.username }}</span></td>
+          <td>{{ d.specialization or '—' }}</td>
+          <td class="mono">₹{{ "%.0f"|format(d.consult_fee or 0) }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('admin_delete_doctor', doctor_id=d.id) }}" onsubmit="return confirm('Remove this doctor?');">
+              <button class="btn btn-danger btn-sm" type="submit">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No doctors added yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Add doctor</h3></div>
+    <form method="POST">
+      <label>Full name</label><input type="text" name="name" required>
+      <div class="row2">
+        <div><label>Username</label><input type="text" name="username" required></div>
+        <div><label>Password</label><input type="password" name="password" required></div>
+      </div>
+      <label>Specialization</label><input type="text" name="specialization" placeholder="e.g. Cardiology">
+      <div class="row2">
+        <div><label>Available days</label><input type="text" name="available_days" placeholder="Mon–Fri"></div>
+        <div><label>Consult fee (₹)</label><input type="number" name="consult_fee" min="0"></div>
+      </div>
+      <div class="row2">
+        <div><label>Phone</label><input type="text" name="phone"></div>
+        <div><label>Email</label><input type="email" name="email"></div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Add doctor</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

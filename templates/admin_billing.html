@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Billing{% endblock %}
+{% block content %}
+<h1>Billing</h1>
+<p style="color:var(--clr-muted); margin-bottom:1.2rem;">Create and track patient bills.</p>
+
+<div class="two-col">
+  <div class="panel">
+    <div class="panel-head"><h3>All bills ({{ bills|length }})</h3></div>
+    {% if bills %}
+    <table>
+      <thead><tr><th>ID</th><th>Patient</th><th>Description</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for b in bills %}
+        <tr>
+          <td class="id-cell">#{{ "%03d"|format(b.id) }}</td>
+          <td>{{ b.patient_name }}</td>
+          <td>{{ b.description }}</td>
+          <td class="mono">₹{{ "%.0f"|format(b.amount) }}</td>
+          <td><span class="badge badge-{{ b.status }}">{{ b.status }}</span></td>
+          <td>
+            {% if b.status == 'unpaid' %}
+            <form method="POST" action="{{ url_for('admin_mark_paid', bill_id=b.id) }}">
+              <button class="btn btn-outline btn-sm" type="submit">Mark paid</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No bills created yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Create bill</h3></div>
+    <form method="POST">
+      <label>Patient</label>
+      <select name="patient_id" required>
+        {% for p in patients %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+      </select>
+      <label>Description</label><input type="text" name="description" placeholder="e.g. Consultation + tests" required>
+      <label>Amount (₹)</label><input type="number" name="amount" min="0" step="0.01" required>
+      <button type="submit" class="btn btn-primary btn-block">Create bill</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

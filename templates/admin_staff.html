@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Staff{% endblock %}
+{% block content %}
+<h1>Staff</h1>
+<p style="color:var(--clr-muted); margin-bottom:1.2rem;">Nurses, technicians, and support staff on record.</p>
+
+<div class="two-col">
+  <div class="panel">
+    <div class="panel-head"><h3>All staff ({{ staff|length }})</h3></div>
+    {% if staff %}
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Shift</th><th>Salary</th><th></th></tr></thead>
+      <tbody>
+        {% for s in staff %}
+        <tr>
+          <td class="id-cell">#{{ "%03d"|format(s.id) }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.role }}</td>
+          <td>{{ s.shift or '—' }}</td>
+          <td class="mono">₹{{ "%.0f"|format(s.salary or 0) }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('admin_delete_staff', staff_id=s.id) }}" onsubmit="return confirm('Remove this staff record?');">
+              <button class="btn btn-danger btn-sm" type="submit">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No staff added yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Add staff member</h3></div>
+    <form method="POST">
+      <label>Full name</label><input type="text" name="name" required>
+      <label>Role</label><input type="text" name="role" placeholder="e.g. Nurse, Technician" required>
+      <div class="row2">
+        <div><label>Shift</label>
+          <select name="shift"><option>Morning</option><option>Evening</option><option>Night</option></select>
+        </div>
+        <div><label>Salary (₹/mo)</label><input type="number" name="salary" min="0"></div>
+      </div>
+      <label>Phone</label><input type="text" name="phone">
+      <button type="submit" class="btn btn-primary btn-block">Add staff</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

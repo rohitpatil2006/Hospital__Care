@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block content %}
+<h1>Your appointments</h1>
+<p style="color:var(--clr-muted); margin-bottom:1.2rem;">Review requests and update their status.</p>
+
+<div class="stat-grid" style="grid-template-columns:repeat(3,1fr); max-width:520px;">
+  <div class="stat-card accent"><div class="num">{{ stats.pending }}</div><div class="label">Pending</div></div>
+  <div class="stat-card"><div class="num">{{ stats.approved }}</div><div class="label">Approved</div></div>
+  <div class="stat-card"><div class="num">{{ stats.completed }}</div><div class="label">Completed</div></div>
+</div>
+
+<div class="panel">
+  {% if appts %}
+  <table>
+    <thead><tr><th>ID</th><th>Patient</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Update</th></tr></thead>
+    <tbody>
+      {% for a in appts %}
+      <tr>
+        <td class="id-cell">#{{ "%03d"|format(a.id) }}</td>
+        <td>{{ a.patient_name }}<br><span style="color:var(--clr-muted); font-size:.78rem;">{{ a.patient_phone or '' }}</span></td>
+        <td class="mono">{{ a.appt_date }}</td>
+        <td class="mono">{{ a.appt_time }}</td>
+        <td>{{ a.reason or '—' }}</td>
+        <td><span class="badge badge-{{ a.status }}">{{ a.status }}</span></td>
+        <td>
+          <form method="POST" action="{{ url_for('doctor_update_appt', appt_id=a.id) }}" style="display:flex; gap:.3rem;">
+            <select name="status" style="padding:.25rem .4rem; font-size:.78rem;">
+              <option value="pending" {{ 'selected' if a.status=='pending' }}>Pending</option>
+              <option value="approved" {{ 'selected' if a.status=='approved' }}>Approved</option>
+              <option value="completed" {{ 'selected' if a.status=='completed' }}>Completed</option>
+              <option value="cancelled" {{ 'selected' if a.status=='cancelled' }}>Cancelled</option>
+            </select>
+            <button class="btn btn-outline btn-sm" type="submit">Save</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">No appointments booked with you yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

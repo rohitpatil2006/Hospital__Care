@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in · MediTrack</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">
+      <svg class="pulse" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 20 H25 L32 5 L42 35 L50 20 L58 28 L64 20 H100"/></svg>
+      MediTrack
+    </div>
+    <p class="sub">Hospital management system — sign in to continue.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash flash-{{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required autofocus>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+
+    <div class="demo-note">demo admin → admin / admin123</div>
+    <p class="auth-foot">New patient? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</div>
+</body>
+</html>

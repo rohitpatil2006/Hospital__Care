@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Beds{% endblock %}
+{% block content %}
+<h1>Beds</h1>
+<p style="color:var(--clr-muted); margin-bottom:1.2rem;">Ward capacity and current occupancy.</p>
+
+<div class="two-col">
+  <div class="panel">
+    <div class="panel-head"><h3>All beds ({{ beds|length }})</h3></div>
+    {% if beds %}
+    <table>
+      <thead><tr><th>Bed</th><th>Ward</th><th>Status</th><th>Occupied by</th><th></th></tr></thead>
+      <tbody>
+        {% for b in beds %}
+        <tr>
+          <td class="id-cell">{{ b.bed_number }}</td>
+          <td>{{ b.ward }}</td>
+          <td><span class="badge badge-{{ b.status }}">{{ b.status }}</span></td>
+          <td>{{ b.patient_name or '—' }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('admin_delete_bed', bed_id=b.id) }}" onsubmit="return confirm('Remove this bed?');">
+              <button class="btn btn-danger btn-sm" type="submit">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No beds configured yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Add bed</h3></div>
+    <form method="POST">
+      <label>Ward</label><input type="text" name="ward" placeholder="e.g. ICU" required>
+      <label>Bed number</label><input type="text" name="bed_number" placeholder="e.g. I05" required>
+      <button type="submit" class="btn btn-primary btn-block">Add bed</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

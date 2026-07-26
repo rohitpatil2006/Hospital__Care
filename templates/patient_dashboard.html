@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ profile.name.split(' ')[0] }}</h1>
+<p style="color:var(--clr-muted); margin-bottom:1.2rem;">Your records, appointments, and bills in one place.</p>
+
+<div class="two-col">
+  <div>
+    <div class="panel">
+      <div class="panel-head"><h3>Appointments</h3>
+        <a href="{{ url_for('book_appointment') }}" class="btn btn-accent btn-sm">+ Book new</a>
+      </div>
+      {% if appts %}
+      <table>
+        <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for a in appts %}
+          <tr>
+            <td>{{ a.doctor_name }}<br><span style="color:var(--clr-muted); font-size:.78rem;">{{ a.specialization or '' }}</span></td>
+            <td class="mono">{{ a.appt_date }}</td>
+            <td class="mono">{{ a.appt_time }}</td>
+            <td><span class="badge badge-{{ a.status }}">{{ a.status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">No appointments yet — book one to get started.</div>
+      {% endif %}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Bills</h3></div>
+      {% if bills %}
+      <table>
+        <thead><tr><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for b in bills %}
+          <tr>
+            <td>{{ b.description }}</td>
+            <td class="mono">₹{{ "%.0f"|format(b.amount) }}</td>
+            <td><span class="badge badge-{{ b.status }}">{{ b.status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">No bills on record.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>My profile</h3></div>
+    <table>
+      <tr><td style="color:var(--clr-muted);">Name</td><td>{{ profile.name }}</td></tr>
+      <tr><td style="color:var(--clr-muted);">Age / Gender</td><td class="mono">{{ profile.age or '—' }} / {{ profile.gender or '—' }}</td></tr>
+      <tr><td style="color:var(--clr-muted);">Blood group</td><td class="mono">{{ profile.blood_group or '—' }}</td></tr>
+      <tr><td style="color:var(--clr-muted);">Phone</td><td class="mono">{{ profile.phone or '—' }}</td></tr>
+      <tr><td style="color:var(--clr-muted);">Email</td><td>{{ profile.email or '—' }}</td></tr>
+      <tr><td style="color:var(--clr-muted);">Condition</td><td>{{ profile.disease or '—' }}</td></tr>
+      <tr><td style="color:var(--clr-muted);">Ward / Bed</td><td>
+        {% if profile.bed_number %}{{ profile.ward }} · <span class="mono">{{ profile.bed_number }}</span>
+        {% else %}Not admitted{% endif %}
+      </td></tr>
+    </table>
+  </div>
+</div>
+{% endblock %}

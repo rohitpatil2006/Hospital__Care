@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Hospital Management{% endblock %} · MediTrack</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% macro pulse_icon() -%}
+<svg class="pulse" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 20 H25 L32 5 L42 35 L50 20 L58 28 L64 20 H100"/></svg>
+{%- endmacro %}
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">{{ pulse_icon() }} MediTrack</div>
+    <nav>
+      {% if current_role == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if request.endpoint=='admin_dashboard' }}">Dashboard</a>
+        <a href="{{ url_for('admin_patients') }}" class="{{ 'active' if request.endpoint=='admin_patients' }}">Patients</a>
+        <a href="{{ url_for('admin_doctors') }}" class="{{ 'active' if request.endpoint=='admin_doctors' }}">Doctors</a>
+        <a href="{{ url_for('admin_staff') }}" class="{{ 'active' if request.endpoint=='admin_staff' }}">Staff</a>
+        <a href="{{ url_for('admin_beds') }}" class="{{ 'active' if request.endpoint=='admin_beds' }}">Beds</a>
+        <a href="{{ url_for('admin_billing') }}" class="{{ 'active' if request.endpoint=='admin_billing' }}">Billing</a>
+      {% elif current_role == 'doctor' %}
+        <a href="{{ url_for('doctor_dashboard') }}" class="{{ 'active' if request.endpoint=='doctor_dashboard' }}">Dashboard</a>
+      {% elif current_role == 'patient' %}
+        <a href="{{ url_for('patient_dashboard') }}" class="{{ 'active' if request.endpoint=='patient_dashboard' }}">Dashboard</a>
+        <a href="{{ url_for('book_appointment') }}" class="{{ 'active' if request.endpoint=='book_appointment' }}">Book Appointment</a>
+      {% endif %}
+      <a href="{{ url_for('logout') }}" class="logout-link">Log out</a>
+    </nav>
+    <div class="role-tag">{{ current_role }} session</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div></div>
+      <div class="greet">Signed in as <strong>{{ current_user_name }}</strong></div>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash flash-{{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</div>
+</body>
+</html>
